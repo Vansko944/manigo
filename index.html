@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On a un problème</title>
+<meta name="claude:search" content="Jeu de soirée pour adultes en français, à 3 à 10 joueurs avec un seul téléphone. Chacun reçoit un objectif secret, le groupe débat d'une crise absurde sous chrono, puis les choix ont des conséquences. Jeu de bluff et de discussion avec un journal final.">
+<style>
+:root{--bg:#16101f;--card:#241a33;--tx:#f7f2ff;--mu:#b7a9cc;--ac:#ffcf33;--hot:#ff4f6d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:22px 18px 48px}
+h1{font-size:44px;line-height:1;margin:8px 0 14px;text-transform:uppercase}
+h2{font-size:26px;line-height:1.15;margin:6px 0 12px}
+.k{color:var(--ac);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.c{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}
+.mu{color:var(--mu);font-size:15px}
+button{display:block;width:100%;margin:10px 0;padding:15px;border:0;border-radius:14px;font:700 18px system-ui,sans-serif;background:var(--ac);color:#16101f;cursor:pointer}
+button.s{background:var(--card);color:var(--tx)}
+button.on{background:var(--hot);color:#fff}
+input{width:100%;padding:13px;margin:5px 0;border-radius:12px;border:2px solid #4a3a63;background:var(--card);color:var(--tx);font:18px system-ui}
+#t{font-size:76px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.tw{border:3px solid var(--hot)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+const CR=[
+{t:"Le nude familial",p:"{A} vient d'envoyer un nude sur le groupe WhatsApp de sa famille. Mamie est « en train d'écrire… ».",
+ tw:"Le père de {A} répond : « Qui est-ce ? » Il faut envoyer une réponse MAINTENANT.",
+ o:[["Accuser un hacker russe","Depuis le message au groupe, la famille de {A} a porté plainte. La police veut voir le téléphone."],["Assumer : « C'est de l'art »","Mamie a imprimé la photo « artistique » de {A} et l'a encadrée au salon."],["Envoyer 40 photos de chatons pour noyer le nude","La famille de {A} est persuadée que {A} a besoin d'une aide psychologique."],["Jurer que c'est un montage fait par {B}","La famille de {A} a invité {B} à dîner. Pour « discuter »."]]},
+{t:"Le jouet de trop",p:"Dîner chez les beaux-parents de {A}. Un sextoy se met à vibrer dans son sac, posé sur la table. Il ne s'arrête plus.",
+ tw:"La belle-mère ouvre le sac en disant : « Je vais éteindre ton téléphone, mon cœur. »",
+ o:[["C'est un masseur pour le dos","La belle-mère a adoré le « masseur ». Elle l'a emprunté. Elle ne veut plus le rendre."],["C'est le cadeau de Noël de beau-papa","Beau-papa est très ému. Il veut remercier {A} devant toute la famille."],["Simuler un malaise et fuir avec le sac","Les beaux-parents ont lancé un avis de recherche pour {A}."],["Dire que {B} l'a glissé là pour blaguer","{B} est désormais interdit·e de séjour chez les beaux-parents, et fiché·e par mamie."]]},
+{t:"14 shots plus tard",p:"{A} se réveille marié·e à un·e inconnu·e rencontré·e au bar. L'alliance ? La bague de famille de {B}.",
+ tw:"La personne mariée annonce qu'elle a déjà emménagé. Avec ses 3 frères.",
+ o:[["Rester marié·e et organiser un vrai mariage","Le mariage de {A} est dans une semaine. {B} est témoin, contre son gré."],["Voler la bague pendant son sommeil","La nouvelle belle-famille de {A} sait qui a volé la bague. Elle est très organisée."],["Proposer d'échanger : {B} prend sa place","{B} est désormais fiancé·e et personne ne lui a demandé son avis."],["Faire croire à sa propre mort","{A} assiste à ses obsèques caché·e derrière un buisson. L'inconnu·e réclame l'héritage."]]},
+{t:"Contrat à 50 €",p:"Complètement bourré·e, {A} a payé un tueur à gages 50 € pour « s'occuper » du voisin. Il arrive à minuit.",
+ tw:"Le tueur arrive en avance. Il a faim et demande l'apéro.",
+ o:[["Lui offrir l'apéro jusqu'à ce qu'il oublie","Le tueur dort chez {A} depuis trois jours. Il appelle {B} « frérot »."],["Changer la cible : le voisin du dessus","Il y a eu un malentendu au sujet de la cible. Quelqu'un, quelque part, a disparu."],["Lui payer 60 € pour qu'il s'en aille","Le tueur trouve le groupe généreux. Il revient chaque vendredi."],["Lui présenter {B} pour un rencard","{B} sort avec le tueur. Personne n'ose parler de rupture."]]},
+{t:"Le corps sur le canapé",p:"Lendemain de fête. Un inconnu gît sur le canapé de {A}, immobile. Les parents de {A} arrivent dans 10 minutes.",
+ tw:"Le « cadavre » éternue. Puis il dit : « J'ai tout entendu. Je veux 500 €. »",
+ o:[["Le déguiser en mannequin de déco","Le « mannequin » est toujours là. La mère de {A} lui met un pull."],["Appeler les secours et tout raconter","La vérité a éclaté. Le journal local veut une interview."],["Le déposer discrètement chez le voisin","Le voisin a porté plainte. Il a une très bonne caméra."],["Payer les 500 € avec l'argent des parents","L'inconnu revient avec deux amis « morts ». Les tarifs ont augmenté."]]}];
+const RISK=[
+["La famille pourrait porter plainte, et la police voudrait voir le téléphone.","Mamie pourrait trouver ça vraiment beau… et vouloir l'exposer.","La famille pourrait croire que {A} va très mal.","{B} pourrait très mal le prendre."],
+["La belle-mère pourrait vouloir l'essayer.","Beau-papa pourrait être un peu trop touché.","Les beaux-parents pourraient appeler la police.","{B} pourrait se venger avec des dossiers."],
+["Il faudrait assumer une vraie fête, avec témoins.","La belle-famille pourrait avoir le sommeil léger.","{B} pourrait se retrouver avec une bague au doigt.","Difficile d'aller au travail quand on est « mort·e »."],
+["Le tueur pourrait prendre ses aises chez {A}.","Une erreur de voisin est vite arrivée.","Il pourrait prendre ça pour un abonnement.","Ça pourrait devenir une vraie histoire d'amour."],
+["Un mannequin qui ronfle, ça se remarque.","La vérité pourrait finir dans le journal.","Le voisin a peut-être une caméra.","Un maître chanteur revient rarement qu'une fois."]];
+CR.forEach(c=>c.o.push(["Égalité : personne ne se met d'accord","Faute d'accord sur « "+c.t+" », tout a empiré. {A} refuse d'en parler."]));
+RISK.forEach(r=>r.push("Sans décision, tout pourrait empirer."));
+let S={ver:4,v:"home",nsab:1,nman:1,rounds:5,mans:{},sabs:[],trap:0,accused:{},names:["","",""],r:0,i:0,show:false,end:0,roles:[],score:[],hist:[],who:{},pick:null};
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fill=(s,w)=>esc(s).replace(/\{([AB])\}/g,(m,k)=>"<b>"+esc(S.names[w[k]])+"</b>");
+const btn=(l,act,cl="",d="")=>`<button class="${cl}" data-a="${act}" data-d="${d}">${l}</button>`;
+const maxSab=n=>Math.min(3,Math.floor((n-1)/2));
+const maxMan=(n,k)=>Math.min(3,n-k-1);
+function setup(){
+ const o=shuf(S.names.map((n,i)=>i));S.who={A:o[0],B:o[1]};
+ const d=shuf(o);S.sabs=d.slice(0,S.nsab);S.trap=Math.random()*5|0;
+ const free=shuf([0,1,2,3,4].filter(i=>i!==S.trap));S.mans={};d.slice(S.nsab,S.nsab+S.nman).forEach((p,k)=>S.mans[p]=free[k%3]);S.order=[...shuf([0,1,2,3]),4];
+ S.i=0;S.show=false;S.accused={};S.pick=null;S.end=0;
+}
+const opts=()=>`<div class="c">${S.order.map((i,k)=>"<p><b>"+"ABCDE"[k]+". "+fill(CR[S.r].o[i][0],S.who)+"</b><br><span class=mu>⚠️ Risque : "+fill(RISK[S.r][i],S.who)+"</span></p>").join("")}</div>`;
+const letter=i=>"ABCDE"[S.order.indexOf(i)];
+function secretCard(p){
+ if(p in S.mans){const m=S.mans[p];return `<h2>Tu es MANIPULATEUR</h2><p>Fais voter la solution <b>${letter(m)}</b> :</p><p><b>${fill(CR[S.r].o[m][0],S.who)}</b></p><p class="mu">Tu n'es pas saboteur. Si ta solution gagne : 3 points bonus.</p>`}
+ if(!S.sabs.includes(p))return `<h2>Tu es INNOCENT·E</h2><p>Choisis ce qui te semble le mieux pour la situation. Mais une solution est un piège : repère qui vous y pousse.</p>`;
+ const mates=S.sabs.filter(x=>x!==p).map(x=>esc(S.names[x]));
+ return `<h2>Tu es SABOTEUR</h2><p>Fais voter la solution <b>${letter(S.trap)}</b> :</p><p><b>${fill(CR[S.r].o[S.trap][0],S.who)}</b></p>${mates.length?"<p>Avec toi : <b>"+mates.join(", ")+"</b></p>":""}`;
+}
+const board=()=>`<div class="c"><div class="k">Classement</div>${S.names.map((n,i)=>[n,S.score[i],i]).sort((x,y)=>y[1]-x[1]).map(([n,p,i])=>esc(n)+" : <b>"+p+"</b> (+"+S.gain[i]+")").join("<br>")}</div>`;
+const V={
+home:()=>`<div class="k">Jeu de soirée · 18+</div><h1>On a un problème</h1>
+<div class="c"><b>1.</b> Une crise, 5 issues (4 solutions ou l'égalité), chacune avec son risque.<br><b>2.</b> Les saboteurs poussent vers le piège, les manipulateurs vers leur propre solution.<br><b>3.</b> Vous débattez, puis vous votez.<br><b>4.</b> Démasquez les saboteurs.</div>
+<p class="mu">Un seul téléphone. De 3 à 10 joueurs, tous majeurs. Humour noir et sexuel : chacun peut refuser une réplique.</p>${btn("On est majeurs, on joue","go","","names")}`,
+names:()=>`<h2>Qui joue ?</h2>${S.names.map((n,i)=>`<input data-n="${i}" value="${esc(n)}" placeholder="Prénom ${i+1}" maxlength="16" aria-label="Prénom ${i+1}">`).join("")}
+${S.names.length<10?btn("+ Ajouter un joueur","add","s"):""}${S.names.length>3?btn("Retirer le dernier","rm","s"):""}<div class="k">Nombre de saboteurs</div>${[1,2,3].map(k=>k<=maxSab(S.names.length)?btn(k+" saboteur"+(k>1?"s":""),"nsab",k===Math.min(S.nsab,maxSab(S.names.length))?"on":"s",k):"").join("")}<p class="mu">2 saboteurs dès 5 joueurs, 3 dès 7.</p><div class="k">Nombre de manipulateurs</div>${[0,1,2,3].map(k=>k<=maxMan(S.names.length,Math.min(S.nsab,maxSab(S.names.length)))?btn(k,"nman",k===Math.min(S.nman,maxMan(S.names.length,Math.min(S.nsab,maxSab(S.names.length))))?"on":"s",k):"").join("")}<div class="k">Nombre de manches</div>${[3,5].map(k=>btn(k+" manches","rounds",S.rounds===k?"on":"s",k)).join("")}${btn("Lancer la soirée","start")}<p class="mu" id="err"></p>`,
+alert:()=>{const c=CR[S.r],h=S.hist[S.r-1];return `<div class="k">Manche ${S.r+1} / ${S.rounds}</div>
+${h?`<div class="c"><div class="k">Pendant ce temps…</div>${h.cons}</div>`:""}
+<h2>🚨 ${c.t}</h2><div class="c">${fill(c.p,S.who)}</div>${opts()}<p class="mu">Lisez tout à voix haute.</p>${btn("Distribuer les secrets","go","","secret")}`},
+secret:()=>{const n=esc(S.names[S.i]);return S.show?`<div class="k">Secret de ${n}</div><div class="c">${secretCard(S.i)}</div>${btn("Caché ! Suivant","next")}`
+ :`<h2>Passez le téléphone à ${n}</h2><p class="mu">Les autres ne regardent pas.</p>${btn("Je suis "+n+", montre","show")}`},
+ready:()=>`<h2>Posez le téléphone au milieu</h2><p>Débattez à voix haute. Un imprévu tombera en route.</p>${btn("Démarrer les 3 minutes","timer")}`,
+talk:()=>`<div class="k">${CR[S.r].t}</div><div id="t"></div><div class="c">${fill(CR[S.r].p,S.who)}</div>${opts()}<div id="tw" class="c tw" hidden><div class="k">⚡ Imprévu</div>${fill(CR[S.r].tw,S.who)}</div>${btn("On passe au vote","go","","vote")}`,
+vote:()=>`<h2>Au compte de trois, chacun montre A, B, C ou D avec les doigts (1 à 4)</h2><p>Quelle solution a le plus de voix ? Si aucune n'est seule en tête, touchez E.</p>${S.order.map((i,k)=>btn("ABCDE"[k]+". "+fill(CR[S.r].o[i][0],S.who),"pick","s",i)).join("")}`,
+accuse:()=>`<h2>Qui sont les saboteurs ?</h2><p>Mettez-vous d'accord et touchez ${S.nsab} nom${S.nsab>1?"s":""}.</p>${S.names.map((n,i)=>btn(esc(n),"acc",S.accused[i]?"on":"s",i)).join("")}${Object.values(S.accused).filter(Boolean).length===S.nsab?btn("Révéler la vérité","reveal"):""}`,
+reveal:()=>{const all=S.sabs.every(p=>S.accused[p]),bad=S.pick===S.trap;return `<h2>${bad?(all?"🔍 Piège voté, mais saboteurs démasqués":"😈 Les saboteurs gagnent"):"✅ Les innocents gagnent"}</h2><div class="c">Le piège était <b>${letter(S.trap)}. ${fill(CR[S.r].o[S.trap][0],S.who)}</b></div>
+<div class="c">${S.sabs.map(p=>"<b>"+esc(S.names[p])+"</b> : saboteur "+(S.accused[p]?"démasqué 🔍":"passé inaperçu")).join("<br>")}${Object.entries(S.mans).map(([p,m])=>"<br><b>"+esc(S.names[p])+"</b> : manipulateur ("+letter(m)+") "+(S.pick===m?"réussi 🎯":"raté")).join("")}</div>${board()}${btn(S.r<S.rounds-1?"Manche suivante":"Lire le journal du lendemain","end")}`},
+paper:()=>{const top=Math.max(...S.score),win=S.names.filter((n,i)=>S.score[i]===top).map(esc).join(" et ");return `<div class="k">Le Journal du lendemain</div><h2>Victoire : ${win}</h2>
+${S.hist.map(h=>`<div class="c"><div class="k">${h.t}</div>${h.cons}</div>`).join("")}${board()}<p class="mu">Faites une capture d'écran.</p>${btn("Rejouer","again")}`}
+};
+function render(){app.innerHTML=V[S.v]();tick()}
+function tick(){
+ const el=document.getElementById("t");if(!el)return;
+ const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));
+ el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ if(s<=90)document.getElementById("tw").hidden=false;
+ if(!s){S.v="vote";render()}
+}
+setInterval(tick,500);
+app.addEventListener("input",e=>{if(e.target.dataset.n!=null)S.names[+e.target.dataset.n]=e.target.value});
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,d=b.dataset.d;
+ if(a==="go")S.v=d;
+ if(a==="add")S.names.push("");
+ if(a==="rm")S.names.pop();
+ if(a==="start"){const n=S.names.map(x=>x.trim());if(n.some(x=>!x)){document.getElementById("err").textContent="Remplissez tous les prénoms.";return}S.names=n;S.r=0;S.hist=[];S.score=n.map(()=>0);S.nsab=Math.min(S.nsab,maxSab(n.length));S.nman=Math.min(S.nman,maxMan(n.length,S.nsab));setup();S.v="alert"}
+ if(a==="show")S.show=true;
+ if(a==="next"){S.show=false;S.i++;if(S.i>=S.names.length)S.v="ready"}
+ if(a==="timer"){S.end=Date.now()+180000;S.v="talk"}
+ if(a==="nsab")S.nsab=+d;
+ if(a==="nman")S.nman=+d;
+ if(a==="rounds")S.rounds=+d;
+ if(a==="pick"){S.pick=+d;S.v="accuse"}
+ if(a==="acc"){if(S.accused[d])S.accused[d]=false;else if(Object.values(S.accused).filter(Boolean).length<S.nsab)S.accused[d]=true}
+ if(a==="reveal"){const bad=S.pick===S.trap,caught=S.sabs.filter(p=>S.accused[p]).length;
+  S.gain=S.names.map((n,i)=>S.sabs.includes(i)?(bad?(S.accused[i]?1:3):(S.accused[i]?0:1)):(bad?0:2+caught+(S.mans[i]===S.pick?3:0)));
+  S.gain.forEach((g,i)=>S.score[i]+=g);S.v="reveal"}
+ if(a==="end"){const c=CR[S.r];
+  S.hist[S.r]={t:c.t,cons:fill(c.o[S.pick][1],S.who)};
+  if(S.r<S.rounds-1){S.r++;setup();S.v="alert"}else S.v="paper"}
+ if(a==="again")S.v="names";
+ render();if(!["acc","nsab","nman","rounds"].includes(a))scrollTo(0,0);
+});
+function start(d){if(d&&d.ver===4)S=d;render()}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script></body></html>
