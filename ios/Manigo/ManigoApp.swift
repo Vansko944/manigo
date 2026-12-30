@@ -63,7 +63,7 @@ struct HomeView: View {
     let canResume: Bool, hasSeat: Bool, onlineAvailable: Bool
     let onResume: () -> Void, onLocal: () -> Void, onOnline: () -> Void, onRules: () -> Void
     @State private var dealt = false
-    @State private var faces = (0..<3).map { _ in Int.random(in: 0..<4) }
+    @State private var faces = Array(0..<Face.characters).shuffled().prefix(3).enumerated().map { Face(character: $1, backdrop: $0) }
     @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
@@ -97,12 +97,13 @@ struct HomeView: View {
             let h = min(g.size.height * 0.94, g.size.width * 1.05), kinds: [RoleKind] = [.innocent, .manipulateur, .saboteur]
             ZStack {
                 ForEach(0..<3, id: \.self) { i in
-                    Portrait(kind: kinds[i], index: faces[i])
+                    Portrait(face: faces[i], kind: kinds[i])
+                        .aspectRatio(Portrait.ratio, contentMode: .fit)
                         .frame(height: i == 2 ? h : h * 0.86)
                         .clipShape(.rect(cornerRadius: 12))
                         .shadow(color: .black.opacity(0.6), radius: 12, y: 6)
                         .rotationEffect(.degrees(dealt ? [-9, 9, 0][i] : 0), anchor: .bottom)
-                        .offset(x: dealt ? [-g.size.width * 0.25, g.size.width * 0.25, 0][i] : 0, y: dealt || calm ? 0 : g.size.height)
+                        .offset(x: dealt ? [-g.size.width * 0.22, g.size.width * 0.22, 0][i] : 0, y: dealt || calm ? 0 : g.size.height)
                         .animation(calm ? nil : .spring(duration: 0.7, bounce: 0.28).delay(Double(i) * 0.12), value: dealt)
                 }
             }

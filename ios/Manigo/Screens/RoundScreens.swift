@@ -131,7 +131,7 @@ struct Verdict {
 struct RevealScreen<Actions: View>: View {
     let verdict: Verdict
     let scene: Scene
-    let portraitSeed: Int
+    let cast: [Face]
     @ViewBuilder var actions: Actions
     @State private var shown = false
     @Environment(\.accessibilityReduceMotion) private var calm
@@ -144,8 +144,8 @@ struct RevealScreen<Actions: View>: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 14, alignment: .top)], spacing: 18) {
                 ForEach(Array(verdict.suspects.enumerated()), id: \.element.id) { i, s in
                     VStack(spacing: 8) {
-                        Portrait(kind: s.kind, index: portraitSeed + s.id).clipShape(.rect(cornerRadius: 10))
-                            .frame(maxHeight: 290)
+                        Portrait(face: cast[s.id], kind: s.kind).aspectRatio(Portrait.ratio, contentMode: .fit)
+                            .clipShape(.rect(cornerRadius: 10)).frame(maxHeight: 290)
                         Text(s.name).font(.label(20))
                         Text(s.outcome).font(.subheadline).opacity(0.8).multilineTextAlignment(.center)
                     }

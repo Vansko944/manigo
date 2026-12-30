@@ -53,7 +53,12 @@ struct Stage<Content: View, Actions: View>: View {
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity)
                 .background(alignment: .bottom) {
-                    LinearGradient(colors: [.clear, .ink.opacity(0.92)], startPoint: .top, endPoint: .init(x: 0.5, y: 0.35)).ignoresSafeArea()
+                    // Le fondu se termine avant le premier bouton : rien ne se lit au travers.
+                    VStack(spacing: 0) {
+                        LinearGradient(colors: [.ink.opacity(0), .ink], startPoint: .top, endPoint: .bottom).frame(height: 36)
+                        Color.ink
+                    }
+                    .padding(.top, -26).ignoresSafeArea().allowsHitTesting(false)
                 }
         }
         .foregroundStyle(Color.chalk)
@@ -102,19 +107,48 @@ struct ChoiceStrip: View {
     }
 }
 
+/// Un personnage sur son fond, avec son rôle sur une étiquette déchirée.
 struct Portrait: View {
+    let face: Face
     let kind: RoleKind
-    let index: Int
+
     var body: some View {
-        Image("\(kind.rawValue)-\(index % kind.portraits)").resizable().scaledToFit().accessibilityHidden(true)
+        GeometryReader { g in
+            // Au moins 72 % du dessin reste visible : jamais de visage coupé, même dans un cadre bas.
+            let width = min(g.size.width, g.size.height / 0.72 * Self.ratio), tag = min(g.size.width * 0.08, 26)
+            ZStack(alignment: .top) {
+                Color.backdrops[face.backdrop]
+                RadialGradient(colors: [.clear, .ink.opacity(0.45)], center: .init(x: 0.5, y: 0.35), startRadius: g.size.width * 0.3, endRadius: g.size.width)
+                Image("perso-\(face.character)").resizable().frame(width: width, height: width / Self.ratio)
+                    .mask {
+                        let edge = width < g.size.width - 1 ? 0.1 : 0
+                        LinearGradient(stops: [.init(color: edge > 0 ? .clear : .black, location: 0), .init(color: .black, location: edge),
+                                               .init(color: .black, location: 1 - edge), .init(color: edge > 0 ? .clear : .black, location: 1)],
+                                       startPoint: .leading, endPoint: .trailing)
+                    }
+            }
+            .frame(width: g.size.width, height: g.size.height, alignment: .top)
+            .clipped()
+            .overlay(alignment: .bottom) {
+                Text(kind.title.uppercased()).font(.custom("Superclarendon-Black", fixedSize: tag)).lineLimit(1).minimumScaleFactor(0.5)
+                    .foregroundStyle(kind.color)
+                    .padding(.vertical, tag * 0.5).padding(.horizontal, tag * 0.5)
+                    .frame(maxWidth: min(g.size.width * 0.9, 300))
+                    .paper(seed: face.character + 70)
+                    .padding(.bottom, tag * 0.5)
+            }
+        }
+        .accessibilityHidden(true)
     }
+
+    static let ratio: CGFloat = 420 / 685
 }
 
 /// La carte secrète : visible seulement tant que le doigt reste posé.
 struct SecretCard: View {
     let role: Role
     let choices: [Scene.Choice]
-    let portrait: Int
+    let portrait: Face
     var onSeen: () -> Void = {}
 
     @GestureState private var holding = false
@@ -161,10 +195,7 @@ struct SecretCard: View {
 
     private var face: some View {
         VStack(spacing: 0) {
-            Portrait(kind: role.kind, index: portrait)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background { RadialGradient(colors: [role.kind.color, .ink], center: .center, startRadius: 40, endRadius: 260) }
-                .clipped()
+            Portrait(face: portrait, kind: role.kind)
             VStack(alignment: .leading, spacing: 8) {
                 if let target = role.target {
                     Text("Fais voter la solution \(letters[target])").font(.label(19))

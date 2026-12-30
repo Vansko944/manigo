@@ -56,6 +56,8 @@ struct LocalGame: Codable, Equatable {
         return Role(kind: .innocent, target: nil, allies: [])
     }
 
+    var cast: [Face] { Face.cast(names.joined(separator: "/") + deck.joined() + "\(index)", players: names.count) }
+
     func position(_ solution: Int) -> Int { deal.order.firstIndex(of: solution)! }
 
     /// La première personne à parler change à chaque manche.

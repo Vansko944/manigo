@@ -132,6 +132,7 @@ struct RulesView: View {
             role(.innocent, "Cherche la meilleure solution et repère qui pousse trop fort vers le piège.")
             role(.saboteur, "Connaît le piège. Doit le faire voter sans se faire repérer.")
             role(.manipulateur, "Veut faire passer sa propre solution. Gagne aussi des points si on l'accuse à tort.")
+            Note("Le personnage dessiné sur ta carte est tiré au hasard : il ne dit rien de ton rôle.")
             Title("Les points")
             points("Le piège est voté", [("Saboteur caché", "3"), ("Saboteur démasqué", "1"), ("Les autres", "0")])
             points("Le piège est évité", [("Saboteur caché", "1"), ("Saboteur démasqué", "0"), ("Les autres", "2"), ("Manipulateur, si sa solution passe", "+2")])
@@ -140,8 +141,9 @@ struct RulesView: View {
     }
 
     private func role(_ kind: RoleKind, _ text: String) -> some View {
-        HStack(spacing: 14) {
-            Portrait(kind: kind, index: 0).frame(width: 84).clipShape(.rect(cornerRadius: 8))
+        VStack(alignment: .leading, spacing: 8) {
+            Text(kind.title.uppercased()).font(.poster(17)).foregroundStyle(kind.color)
+                .padding(.horizontal, 18).padding(.vertical, 9).paper(seed: kind.title.count)
             Text(text).fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .ignore).accessibilityLabel("\(kind.title). \(text)")

@@ -67,7 +67,7 @@ struct LocalGameView: View {
         case .secret(let p):
             Stage(color: .manipulateur) {
                 Title("Passe le téléphone à \(g.names[p])")
-                SecretCard(role: g.role(of: p), choices: scene.choices, portrait: g.index * 3 + p) { seen = true }
+                SecretCard(role: g.role(of: p), choices: scene.choices, portrait: g.cast[p]) { seen = true }
             } actions: {
                 Button("C'est vu, au suivant") { seen = false; act { $0.secretSeen() } }.buttonStyle(GoldButton()).disabled(!seen)
             }
@@ -99,7 +99,7 @@ struct LocalGameView: View {
         case .accuse:
             AccuseScreen(hint: "Mettez-vous d'accord.", names: people, seats: g.deal.saboteurs.count) { ids in session.accuse(Set(ids.compactMap(Int.init))) }
         case .reveal:
-            RevealScreen(verdict: verdict(g), scene: scene, portraitSeed: g.index * 3) {
+            RevealScreen(verdict: verdict(g), scene: scene, cast: g.cast) {
                 Button(g.isLastRound ? "Voir le lendemain" : "Manche suivante") { act { $0.next() } }.buttonStyle(GoldButton())
             }
         case .journal:

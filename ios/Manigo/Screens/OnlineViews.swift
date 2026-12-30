@@ -176,7 +176,7 @@ private struct OnlineGame: View {
                              names: s.players.filter { $0.id != s.me }.map { (id: $0.id, name: $0.name) }, seats: r.seats) { send(.accuse($0)) }
             case .reveal:
                 if let v = verdict(r) {
-                    RevealScreen(verdict: v, scene: scene, portraitSeed: s.roundIndex * 3) {
+                    RevealScreen(verdict: v, scene: scene, cast: cast(scene)) {
                         hostButton(s.roundIndex + 1 < s.roundCount ? "Manche suivante" : "Voir le lendemain", .next, waiting: "lance la suite.")
                     }
                 }
@@ -214,10 +214,13 @@ private struct OnlineGame: View {
         }
     }
 
+    /// Le même tirage sur tous les téléphones.
+    private func cast(_ scene: Scene) -> [Face] { Face.cast("\(s.code)\(s.roundIndex)\(scene.title)", players: max(1, s.players.count)) }
+
     private func briefing(_ r: RoomSnapshot.Round, _ scene: Scene) -> some View {
         BriefingWithRole(progress: "Manche \(s.roundIndex + 1) sur \(s.roundCount)", scene: scene,
                          role: r.role.map { Role(kind: $0.kind, target: $0.target, allies: $0.allies.map(s.name)) },
-                         portrait: "\(s.me)\(s.roundIndex)".hashValueStable) { send(.ready) }
+                         portrait: cast(scene)[s.players.firstIndex { $0.id == s.me } ?? 0]) { send(.ready) }
     }
 
     private func speaking(_ r: RoomSnapshot.Round, _ scene: Scene) -> some View {
@@ -264,7 +267,7 @@ private struct BriefingWithRole: View {
     let progress: String
     let scene: Scene
     let role: Role?
-    let portrait: Int
+    let portrait: Face
     let onReady: () -> Void
     @State private var seen = false
 

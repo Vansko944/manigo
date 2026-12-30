@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Couleurs relevées sur les portraits. Vert, rouge et violet appartiennent aux rôles ; l'or, à l'action.
+/// Vert, rouge et violet appartiennent aux rôles ; l'or, à l'action ; `backdrops`, aux personnages.
 extension Color {
     static let ink = Color(red: 0.085, green: 0.062, blue: 0.058)
     static let parchment = Color(red: 0.87, green: 0.77, blue: 0.60)
@@ -10,6 +10,7 @@ extension Color {
     static let saboteur = Color(red: 0.62, green: 0.11, blue: 0.09)
     static let manipulateur = Color(red: 0.29, green: 0.16, blue: 0.52)
     static let bloodInk = Color(red: 0.50, green: 0.08, blue: 0.07)
+    static let backdrops = [Color(red: 0.231, green: 0.251, blue: 0.627), Color(red: 0.659, green: 0.271, blue: 0.420), Color(red: 0.173, green: 0.490, blue: 0.525)]
 }
 
 extension Font {
@@ -19,21 +20,7 @@ extension Font {
 
 extension RoleKind {
     var color: Color { switch self { case .innocent: .innocent; case .saboteur: .saboteur; case .manipulateur: .manipulateur } }
-    var portraits: Int { 4 }
     var title: String { switch self { case .innocent: "innocent·e"; case .saboteur: "saboteur"; case .manipulateur: "manipulateur" } }
-}
-
-/// Bruit reproductible : les bords déchirés ne bougent pas d'une image à l'autre.
-struct Seeded: RandomNumberGenerator {
-    var state: UInt64
-    init(_ seed: Int) { state = UInt64(bitPattern: Int64(seed)) &+ 0x9E3779B97F4A7C15 }
-    mutating func next() -> UInt64 {
-        state &+= 0x9E3779B97F4A7C15
-        var z = state
-        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
-        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
-        return z ^ (z >> 31)
-    }
 }
 
 /// Le mur peint derrière les portraits. `heat` le fait virer au rouge.

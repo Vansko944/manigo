@@ -47,4 +47,14 @@ final class RulesTests: XCTestCase {
         }
         XCTAssertEqual(game.phase, .journal)
     }
+
+    /// Dix joueurs, dix personnages différents, et le même tirage sur chaque téléphone.
+    func testCast() {
+        for i in 0..<200 {
+            let cast = Face.cast("ABCDE\(i)", players: 10)
+            XCTAssertEqual(Set(cast.map(\.character)).count, 10)
+            XCTAssertEqual(cast, Face.cast("ABCDE\(i)", players: 10))
+        }
+        XCTAssertEqual(Set((0..<200).map { Face.cast("ABCDE\($0)", players: 3)[0].character }).count, Face.characters)
+    }
 }
