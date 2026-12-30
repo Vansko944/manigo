@@ -373,7 +373,8 @@ phones:()=>{if(S.peek!==null)return `<div class="k">Secret de ${esc(S.names[S.pe
  if(S.ask!==null&&S.ask!=="moi")return `<h2>Tu es bien ${esc(S.names[S.ask])} ?</h2><p>Ce rôle ne s'ouvre qu'une seule fois. N'ouvre que le tien.</p>${btn("Oui, c'est moi","peekok")}${btn("Non, retour","nonmoi","s")}`;
  return `<h2>Sur vos téléphones</h2><p>Touchez « Rejoindre avec un code » et entrez :</p><div class="c" style="text-align:center"><div class="k">Code</div><div style="font:700 44px Fredoka,system-ui;letter-spacing:.1em">${codeDe()}</div></div><div class="c">${S.names.map((n,i)=>`<div class="rank"><span><b>${i+1}</b> · ${esc(n)}</span></div>`).join("")}</div><p class="mu">Pas de téléphone ? Regarde ton rôle ici, à l'abri des regards.</p>${S.names.map((n,i)=>S.vus[S.r+":"+i]?`<p class="mu">🔒 Rôle de ${esc(n)} déjà vu</p>`:btn("Rôle de "+esc(n),"peek","s",i)).join("")}<p class="mu">Ton rôle est déjà verrouillé sans que tu l'aies ouvert ? Quelqu'un a triché : relancez la partie.</p>${btn("Tout le monde a vu son rôle","go","","ready")}`},
 names:()=>`<h2>Qui joue ?</h2>${S.names.map((n,i)=>`<input data-n="${i}" value="${esc(n)}" placeholder="Prénom ${i+1}" maxlength="16" aria-label="Prénom ${i+1}">`).join("")}
-${S.names.length<10?btn("+ Ajouter un joueur","add","s"):""}${S.names.length>3?btn("Retirer le dernier","rm","s"):""}<div class="k">Nombre de saboteurs</div><div class="row">${[1,2,3].map(k=>k<=maxSab(S.names.length)?btn(k,"nsab",k===Math.min(S.nsab,maxSab(S.names.length))?"on":"s",k):"").join("")}</div><p class="mu">2 saboteurs dès 5 joueurs, 3 dès 7.</p><div class="k">Nombre de manipulateurs</div><div class="row">${[0,1,2,3].map(k=>k<=maxMan(S.names.length,Math.min(S.nsab,maxSab(S.names.length)))?btn(k,"nman",k===Math.min(S.nman,maxMan(S.names.length,Math.min(S.nsab,maxSab(S.names.length))))?"on":"s",k):"").join("")}</div><div class="k">Nombre de manches</div><div class="row">${[3,5].map(k=>btn(k+" manches","rounds",S.rounds===k?"on":"s",k)).join("")}</div><div class="k">Paquets de scénarios</div>${btn("🎲 Mélange de tout","melange",toutPris()?"on":"s")}<div class="row paquets">${Object.entries(PACKS).map(([k,n])=>btn(n,"pack",S.packs[k]&&!toutPris()?"on":"s",k)).join("")}</div><p class="mu">Gardez le mélange, ou touchez un ou plusieurs paquets.</p><div class="k">Gages pour le dernier de la manche</div><div class="row">${[0,1].map(k=>btn(k?"Avec gages":"Sans gage","gages",!!k===S.gages?"on":"s",k)).join("")}</div><div class="k">Temps de parole par joueur</div><div class="row">${[0,15,30,60].map(k=>btn(k?k+" s":"Aucun","speak",S.speak===k?"on":"s",k)).join("")}</div><div class="k">Temps de négociation</div><div class="row">${[1,2,3,5].map(k=>btn(k+" min","dur",S.dur===k*60?"on":"s",k*60)).join("")}</div>${btn("Lancer la soirée","start")}<p class="mu" id="err"></p>`,
+${S.names.length<10?btn("+ Ajouter un joueur","add","s"):""}${S.names.length>3?btn("Retirer le dernier","rm","s"):""}<p class="mu" id="err" role="alert"></p>${btn("Continuer","suite")}`,
+reglages:()=>`<h2>Réglages de la partie</h2><p class="mu">${S.names.length} joueurs : ${S.names.map(esc).join(", ")}</p><div class="k">Nombre de saboteurs</div><div class="row">${[1,2,3].map(k=>k<=maxSab(S.names.length)?btn(k,"nsab",k===Math.min(S.nsab,maxSab(S.names.length))?"on":"s",k):"").join("")}</div><p class="mu">2 saboteurs dès 5 joueurs, 3 dès 7.</p><div class="k">Nombre de manipulateurs</div><div class="row">${[0,1,2,3].map(k=>k<=maxMan(S.names.length,Math.min(S.nsab,maxSab(S.names.length)))?btn(k,"nman",k===Math.min(S.nman,maxMan(S.names.length,Math.min(S.nsab,maxSab(S.names.length))))?"on":"s",k):"").join("")}</div><div class="k">Nombre de manches</div><div class="row">${[3,5].map(k=>btn(k+" manches","rounds",S.rounds===k?"on":"s",k)).join("")}</div><div class="k">Paquets de scénarios</div>${btn("🎲 Mélange de tout","melange",toutPris()?"on":"s")}<div class="row paquets">${Object.entries(PACKS).map(([k,n])=>btn(n,"pack",S.packs[k]&&!toutPris()?"on":"s",k)).join("")}</div><p class="mu">Gardez le mélange, ou touchez un ou plusieurs paquets.</p><div class="k">Gages pour le dernier de la manche</div><div class="row">${[0,1].map(k=>btn(k?"Avec gages":"Sans gage","gages",!!k===S.gages?"on":"s",k)).join("")}</div><div class="k">Temps de parole par joueur</div><div class="row">${[0,15,30,60].map(k=>btn(k?k+" s":"Aucun","speak",S.speak===k?"on":"s",k)).join("")}</div><div class="k">Temps de négociation</div><div class="row">${[1,2,3,5].map(k=>btn(k+" min","dur",S.dur===k*60?"on":"s",k*60)).join("")}</div>${btn("Lancer la soirée","start")}`,
 alert:()=>{const c=CR[S.deck[S.r]],h=S.hist[S.r-1];return `${dots()}<div class="k">Manche ${S.r+1} / ${S.rounds}</div>
 ${h?`<div class="c"><div class="k">Pendant ce temps…</div>${h.cons}</div>`:""}
 <h2>🚨 ${c.t}</h2><div class="c">${fill(c.p,S.who)}</div>${opts()}<p class="mu">Lisez tout à voix haute.</p>${btn("Distribuer les secrets","go","",S.multi?"phones":"secret")}${btn("Abandonner la partie","again","s")}`},
@@ -422,13 +423,14 @@ const vib=p=>{try{navigator.vibrate(p)}catch(e){}};
 function precedent(){
  if(S.v==="rules"||S.v==="paper"||S.v==="multi")return"home";
  if(S.v==="names")return S.multi?"multi":"home";
+ if(S.v==="reglages")return"names";
  if(S.v==="join")return S.join.ok?"code":"multi";
- if(S.v==="alert")return S.r===0?"names":"home";
+ if(S.v==="alert")return S.r===0?"reglages":"home";
  return{secret:"alert",phones:"alert",ready:"alert",turn:"ready",talk:"ready",vote:"ready",accuse:"vote"}[S.v]||null}
 function retour(){const v=precedent();if(!v)return;
  if(v==="code"){S.join.ok=false;S.show=false;S.ask=null;return}
  if(S.v==="alert"&&v==="home")S.back="alert";
- if(v==="names")S.back="";
+ if(v==="names"||v==="reglages")S.back="";
  S.v=v;S.i=0;S.sp=0;S.end=0;S.show=false;S.peek=null;S.ask=null;S.accused={}}
 let ecran="";
 const calme=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return true}};
@@ -478,6 +480,7 @@ app.addEventListener("click",e=>{
  if(a==="start"||a==="again")S.back="";
  if(a==="add")S.names.push("");
  if(a==="rm")S.names.pop();
+ if(a==="suite"){const n=S.names.map(x=>x.trim());if(n.some(x=>!x)){document.getElementById("err").textContent="Remplissez tous les prénoms.";return}if(new Set(n.map(norm)).size<n.length){document.getElementById("err").textContent="Deux joueurs ont le même prénom. Ajoutez une initiale.";return}S.names=n;S.v="reglages"}
  if(a==="start"){const n=S.names.map(x=>x.trim());if(n.some(x=>!x)){document.getElementById("err").textContent="Remplissez tous les prénoms.";return}if(new Set(n.map(norm)).size<n.length){document.getElementById("err").textContent="Deux joueurs ont le même prénom. Ajoutez une initiale.";return}S.names=n;S.r=0;S.seed=Math.random()*(S.multi?taille(n.length):1e6)|0;S.hist=[];S.deck=tirerScenarios();S.stats=n.map(()=>({menteur:0,pigeon:0,grille:0,bluff:0}));S.gage=null;apercu="";S.vus={};S.ask=null;S.score=n.map(()=>0);S.nsab=Math.min(S.nsab,maxSab(n.length));S.nman=Math.min(S.nman,maxMan(n.length,S.nsab));setup();S.v="alert"}
  if(a==="show"){if(S.v!=="join"||verrou(S.join.code)===S.join.num)S.show=true;else S.ask="moi"}
  if(a==="showok"){verrouiller(S.join.code,S.join.num);S.ask=null;S.show=true}
@@ -510,7 +513,7 @@ app.addEventListener("click",e=>{
 });
 function start(d){
  if(!(d&&d.ver===14))try{d=JSON.parse(localStorage.getItem("probleme"))}catch(e){}
- if(d&&d.ver===14){S=d;if(!["home","names","paper","rules","join","multi"].includes(S.v))S.back=S.v;S.v="home";S.peek=null;S.ask=null;S.show=false}render()}
+ if(d&&d.ver===14){S=d;if(!["home","names","reglages","paper","rules","join","multi"].includes(S.v))S.back=S.v;S.v="home";S.peek=null;S.ask=null;S.show=false}render()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(S.v==="talk"||S.v==="turn"))awake()});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.claude?.hot?.snapshot(()=>S);
