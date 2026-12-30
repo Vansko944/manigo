@@ -1,5 +1,11 @@
-# On a un problème
-Jeu de soirée 18+, de 3 à 10 joueurs, avec un seul téléphone.
+# Manigo
+Un de tes potes veut ta perte. Jeu de soirée de 3 à 10 joueurs, avec un ou plusieurs téléphones.
+
+## Contenu
+- 30 scénarios en 5 paquets (Soirée, Couple, Coloc, Boulot, Trash) ou en mélange.
+- Rôles secrets : innocent, saboteur, manipulateur.
+- Gages optionnels, trophées de fin de partie, image des résultats à partager.
+- Plusieurs téléphones : code de partie à 4 chiffres et numéro de joueur (sans serveur).
 
 ## Version mobile
 Application web installable (PWA). Elle doit être servie en HTTPS.
