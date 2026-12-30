@@ -1,0 +1,1066 @@
+{
+ "packs": [
+  {
+   "id": "soiree",
+   "name": "Soirée"
+  },
+  {
+   "id": "couple",
+   "name": "Couple"
+  },
+  {
+   "id": "coloc",
+   "name": "Coloc"
+  },
+  {
+   "id": "boulot",
+   "name": "Boulot"
+  },
+  {
+   "id": "trash",
+   "name": "Trash"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "le-nude-familial",
+   "pack": "trash",
+   "title": "Le nude familial",
+   "problem": "{A} vient d'envoyer un nude sur le groupe WhatsApp de sa famille. Mamie est « en train d'écrire… ».",
+   "twist": "Le père de {A} répond : « Qui est-ce ? » Il faut envoyer une réponse MAINTENANT.",
+   "solutions": [
+    {
+     "text": "Accuser un hacker russe",
+     "risk": "La famille pourrait porter plainte, et la police voudrait voir le téléphone.",
+     "consequence": "Depuis le message au groupe, la famille de {A} a porté plainte. La police veut voir le téléphone."
+    },
+    {
+     "text": "Assumer : « C'est de l'art »",
+     "risk": "Mamie pourrait trouver ça vraiment beau… et vouloir l'exposer.",
+     "consequence": "Mamie a imprimé la photo « artistique » de {A} et l'a encadrée au salon."
+    },
+    {
+     "text": "Envoyer 40 photos de chatons pour noyer le nude",
+     "risk": "La famille pourrait croire que {A} va très mal.",
+     "consequence": "La famille de {A} est persuadée que {A} a besoin d'une aide psychologique."
+    },
+    {
+     "text": "Jurer que c'est un montage fait par {B}",
+     "risk": "{B} pourrait très mal le prendre.",
+     "consequence": "La famille de {A} a invité {B} à dîner. Pour « discuter »."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le nude familial », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-jouet-de-trop",
+   "pack": "couple",
+   "title": "Le jouet de trop",
+   "problem": "Dîner chez les beaux-parents de {A}. Un sextoy se met à vibrer dans son sac, posé sur la table. Il ne s'arrête plus.",
+   "twist": "La belle-mère ouvre le sac en disant : « Je vais éteindre ton téléphone, mon cœur. »",
+   "solutions": [
+    {
+     "text": "C'est un masseur pour le dos",
+     "risk": "La belle-mère pourrait vouloir l'essayer.",
+     "consequence": "La belle-mère a adoré le « masseur ». Elle l'a emprunté. Elle ne veut plus le rendre."
+    },
+    {
+     "text": "C'est le cadeau de Noël de beau-papa",
+     "risk": "Beau-papa pourrait être un peu trop touché.",
+     "consequence": "Beau-papa est très ému. Il veut remercier {A} devant toute la famille."
+    },
+    {
+     "text": "Simuler un malaise et fuir avec le sac",
+     "risk": "Les beaux-parents pourraient appeler la police.",
+     "consequence": "Les beaux-parents ont lancé un avis de recherche pour {A}."
+    },
+    {
+     "text": "Dire que {B} l'a glissé là pour blaguer",
+     "risk": "{B} pourrait se venger avec des dossiers.",
+     "consequence": "{B} est désormais interdit·e de séjour chez les beaux-parents, et fiché·e par mamie."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le jouet de trop », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "14-shots-plus-tard",
+   "pack": "soiree",
+   "title": "14 shots plus tard",
+   "problem": "{A} se réveille marié·e à un·e inconnu·e rencontré·e au bar. L'alliance ? La bague de famille de {B}.",
+   "twist": "La personne mariée annonce qu'elle a déjà emménagé. Avec ses 3 frères.",
+   "solutions": [
+    {
+     "text": "Rester marié·e et organiser un vrai mariage",
+     "risk": "Il faudrait assumer une vraie fête, avec témoins.",
+     "consequence": "Le mariage de {A} est dans une semaine. {B} est témoin, contre son gré."
+    },
+    {
+     "text": "Voler la bague pendant son sommeil",
+     "risk": "La belle-famille pourrait avoir le sommeil léger.",
+     "consequence": "La nouvelle belle-famille de {A} sait qui a volé la bague. Elle est très organisée."
+    },
+    {
+     "text": "Proposer d'échanger : {B} prend sa place",
+     "risk": "{B} pourrait se retrouver avec une bague au doigt.",
+     "consequence": "{B} est désormais fiancé·e et personne ne lui a demandé son avis."
+    },
+    {
+     "text": "Faire croire à sa propre mort",
+     "risk": "Difficile d'aller au travail quand on est « mort·e ».",
+     "consequence": "{A} assiste à ses obsèques caché·e derrière un buisson. L'inconnu·e réclame l'héritage."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « 14 shots plus tard », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "contrat-a-50",
+   "pack": "coloc",
+   "title": "Contrat à 50 €",
+   "problem": "Complètement bourré·e, {A} a payé un tueur à gages 50 € pour « s'occuper » du voisin. Il arrive à minuit.",
+   "twist": "Le tueur arrive en avance. Il a faim et demande l'apéro.",
+   "solutions": [
+    {
+     "text": "Lui offrir l'apéro jusqu'à ce qu'il oublie",
+     "risk": "Le tueur pourrait prendre ses aises chez {A}.",
+     "consequence": "Le tueur dort chez {A} depuis trois jours. Il appelle {B} « frérot »."
+    },
+    {
+     "text": "Changer la cible : le voisin du dessus",
+     "risk": "Une erreur de voisin est vite arrivée.",
+     "consequence": "Il y a eu un malentendu au sujet de la cible. Quelqu'un, quelque part, a disparu."
+    },
+    {
+     "text": "Lui payer 60 € pour qu'il s'en aille",
+     "risk": "Il pourrait prendre ça pour un abonnement.",
+     "consequence": "Le tueur trouve le groupe généreux. Il revient chaque vendredi."
+    },
+    {
+     "text": "Lui présenter {B} pour un rencard",
+     "risk": "Ça pourrait devenir une vraie histoire d'amour.",
+     "consequence": "{B} sort avec le tueur. Personne n'ose parler de rupture."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Contrat à 50 € », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-corps-sur-le-canape",
+   "pack": "soiree",
+   "title": "Le corps sur le canapé",
+   "problem": "Lendemain de fête. Un inconnu gît sur le canapé de {A}, immobile. Les parents de {A} arrivent dans 10 minutes.",
+   "twist": "Le « cadavre » éternue. Puis il dit : « J'ai tout entendu. Je veux 500 €. »",
+   "solutions": [
+    {
+     "text": "Le déguiser en mannequin de déco",
+     "risk": "Un mannequin qui ronfle, ça se remarque.",
+     "consequence": "Le « mannequin » est toujours là. La mère de {A} lui met un pull."
+    },
+    {
+     "text": "Appeler les secours et tout raconter",
+     "risk": "La vérité pourrait finir dans le journal.",
+     "consequence": "La vérité a éclaté. Le journal local veut une interview."
+    },
+    {
+     "text": "Le déposer discrètement chez le voisin",
+     "risk": "Le voisin a peut-être une caméra.",
+     "consequence": "Le voisin a porté plainte. Il a une très bonne caméra."
+    },
+    {
+     "text": "Payer les 500 € avec l'argent des parents",
+     "risk": "Un maître chanteur revient rarement qu'une fois.",
+     "consequence": "L'inconnu revient avec deux amis « morts ». Les tarifs ont augmenté."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le corps sur le canapé », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-vocal-de-4-h-du-matin",
+   "pack": "soiree",
+   "title": "Le vocal de 4 h du matin",
+   "problem": "{A} a envoyé à son ex un vocal de 7 minutes, bourré·e, en chantant. L'ex est en ligne.",
+   "twist": "La coche devient bleue. L'ex « enregistre un audio… ».",
+   "solutions": [
+    {
+     "text": "Voler le téléphone de l'ex",
+     "risk": "L'ex pourrait avoir des caméras.",
+     "consequence": "{A} s'est fait prendre par la fenêtre. L'ex a désormais un vocal ET une vidéo."
+    },
+    {
+     "text": "Dire que c'était un défi de {B}",
+     "risk": "{B} pourrait se retrouver au milieu.",
+     "consequence": "L'ex appelle {B} tous les soirs pour « comprendre »."
+    },
+    {
+     "text": "Envoyer 12 autres vocaux pour noyer le premier",
+     "risk": "Ça pourrait faire beaucoup de preuves.",
+     "consequence": "L'ex a monté les vocaux en album. Il a déjà des écoutes."
+    },
+    {
+     "text": "Assumer et proposer un verre",
+     "risk": "L'ex pourrait dire oui.",
+     "consequence": "L'ex est venu. Avec sa nouvelle conquête et son avocat."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le vocal de 4 h du matin », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-piscine-du-voisin",
+   "pack": "soiree",
+   "title": "La piscine du voisin",
+   "problem": "La soirée a fini dans la piscine d'un inconnu. {A} est en sous-vêtements et le propriétaire rentre.",
+   "twist": "Le propriétaire est le patron de {B}.",
+   "solutions": [
+    {
+     "text": "Rester sous l'eau jusqu'à ce qu'il parte",
+     "risk": "Personne ne tient si longtemps.",
+     "consequence": "{A} est sorti·e bleu·e devant toute la famille du propriétaire."
+    },
+    {
+     "text": "Dire qu'on est venus nettoyer la piscine",
+     "risk": "Il pourrait vous croire.",
+     "consequence": "Le propriétaire est ravi. {A} doit revenir chaque samedi."
+    },
+    {
+     "text": "Fuir en laissant les vêtements",
+     "risk": "Le trajet du retour pourrait être long.",
+     "consequence": "{A} a traversé la ville en bouée licorne. Il existe une vidéo."
+    },
+    {
+     "text": "Inviter le propriétaire à se baigner",
+     "risk": "Il pourrait prendre goût à vos soirées.",
+     "consequence": "Il a adoré. Il organise ça tous les soirs, chez {B}."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La piscine du voisin », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-tatouage",
+   "pack": "soiree",
+   "title": "Le tatouage",
+   "problem": "{A} se réveille avec le prénom de {B} tatoué en bas du dos, en lettres gothiques.",
+   "twist": "Le ou la partenaire de {A} propose un massage du dos.",
+   "solutions": [
+    {
+     "text": "Dire que c'est le prénom d'un chien adoré",
+     "risk": "Il faudrait trouver le chien.",
+     "consequence": "Le couple a adopté un chien. Il faut maintenant l'appeler {B}."
+    },
+    {
+     "text": "Ne plus jamais se déshabiller",
+     "risk": "L'été pourrait arriver.",
+     "consequence": "{A} dort en combinaison de ski depuis mars."
+    },
+    {
+     "text": "Ajouter « n'est qu'un ami » en dessous",
+     "risk": "Le tatoueur pourrait être bourré aussi.",
+     "consequence": "Le tatoueur a fait une faute. C'est maintenant « n'est qu'un amant »."
+    },
+    {
+     "text": "Faire tatouer {B} pareil, pour la solidarité",
+     "risk": "Les gens pourraient se faire des idées.",
+     "consequence": "{B} a dit oui sous la torture. Tout le monde croit à un mariage secret."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le tatouage », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-cagnotte",
+   "pack": "soiree",
+   "title": "La cagnotte",
+   "problem": "La cagnotte de l'anniversaire, 600 €, a été dépensée par {A} en une nuit. La fête est demain.",
+   "twist": "La personne fêtée demande à voir « son gros cadeau ».",
+   "solutions": [
+    {
+     "text": "Offrir un « bon pour une surprise »",
+     "risk": "Elle pourrait réclamer la surprise.",
+     "consequence": "Cinquante bons plus tard, la personne fêtée a engagé un huissier."
+    },
+    {
+     "text": "Accuser le barman",
+     "risk": "Le barman a bonne mémoire.",
+     "consequence": "Le barman a les reçus. Et les photos de {A} sur le comptoir."
+    },
+    {
+     "text": "Emprunter à mamie",
+     "risk": "Mamie n'oublie jamais une dette.",
+     "consequence": "Mamie prête à 40 % d'intérêts. Elle a des hommes à elle."
+    },
+    {
+     "text": "Vendre les affaires de {B} en ligne",
+     "risk": "{B} pourrait reconnaître ses affaires.",
+     "consequence": "{B} a racheté son propre canapé sans le savoir."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La cagnotte », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-mauvais-prenom",
+   "pack": "couple",
+   "title": "Le mauvais prénom",
+   "problem": "En plein moment intime, {A} a crié le prénom de {B}.",
+   "twist": "La personne partenaire prend son téléphone et appelle {B}.",
+   "solutions": [
+    {
+     "text": "Dire que c'était un cri de guerre",
+     "risk": "Il faudrait rester crédible.",
+     "consequence": "{A} doit maintenant crier « {B} » avant chaque repas pour le prouver."
+    },
+    {
+     "text": "Faire semblant d'avoir un accent",
+     "risk": "Il faudrait tenir l'accent.",
+     "consequence": "{A} parle avec cet accent depuis six semaines sans pouvoir s'arrêter."
+    },
+    {
+     "text": "Avouer un rêve « totalement innocent »",
+     "risk": "Le détail du rêve pourrait être demandé.",
+     "consequence": "La thérapie de couple commence lundi. {B} est convoqué·e."
+    },
+    {
+     "text": "Crier aussi les prénoms de tout le monde",
+     "risk": "La liste pourrait aggraver les choses.",
+     "consequence": "La personne partenaire a noté la liste. Elle enquête nom par nom."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le mauvais prénom », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "l-historique",
+   "pack": "couple",
+   "title": "L'historique",
+   "problem": "Le ou la partenaire de {A} a ouvert l'historique de son navigateur sur la télé du salon, devant ses parents.",
+   "twist": "Le père zoome.",
+   "solutions": [
+    {
+     "text": "C'est pour une étude universitaire",
+     "risk": "Quelqu'un pourrait poser des questions.",
+     "consequence": "Le père est professeur. Il veut lire le mémoire lundi."
+    },
+    {
+     "text": "Débrancher la télé en hurlant « au feu »",
+     "risk": "La panique pourrait empirer.",
+     "consequence": "Les pompiers sont là. L'historique aussi, toujours affiché."
+    },
+    {
+     "text": "Dire que {B} a emprunté l'ordinateur",
+     "risk": "{B} pourrait très mal le vivre.",
+     "consequence": "{B} est surnommé·e par ce mot-clé jusqu'à la fin de ses jours."
+    },
+    {
+     "text": "Regarder la mère droit dans les yeux et assumer",
+     "risk": "La réaction pourrait surprendre.",
+     "consequence": "La mère a demandé les liens. Le père ne s'en remet pas."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « L'historique », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-bague-dans-le-tiramisu",
+   "pack": "couple",
+   "title": "La bague dans le tiramisu",
+   "problem": "Le ou la partenaire de {A} fait sa demande au restaurant. {A} voulait rompre ce soir.",
+   "twist": "La bague est dans le tiramisu, et {A} vient de l'avaler.",
+   "solutions": [
+    {
+     "text": "Dire oui et rompre le mois prochain",
+     "risk": "Les préparatifs pourraient aller très vite.",
+     "consequence": "La salle a été réservée. 300 invités. {B} fait le discours."
+    },
+    {
+     "text": "Simuler une allergie",
+     "risk": "Le personnel pourrait prendre ça au sérieux.",
+     "consequence": "{A} est aux urgences. La demande continue dans l'ambulance."
+    },
+    {
+     "text": "Partir aux toilettes et ne jamais revenir",
+     "risk": "La fenêtre pourrait être petite.",
+     "consequence": "La vidéo de la fuite a 4 millions de vues."
+    },
+    {
+     "text": "Demander {B} en mariage à la place",
+     "risk": "{B} pourrait accepter.",
+     "consequence": "{B} a dit oui. Personne n'avait prévu ça."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La bague dans le tiramisu », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "l-appli-de-rencontre",
+   "pack": "couple",
+   "title": "L'appli de rencontre",
+   "problem": "{A}, en couple, vient de « matcher » avec la mère de sa moitié.",
+   "twist": "La mère écrit : « On en parle au dîner de ce soir ? »",
+   "solutions": [
+    {
+     "text": "Dire que c'était pour la tester",
+     "risk": "Elle pourrait mal le prendre.",
+     "consequence": "La mère est vexée d'avoir été « testée ». Elle veut un vrai rendez-vous."
+    },
+    {
+     "text": "Attaquer la première : « Et vous, alors ? »",
+     "risk": "Ça pourrait faire exploser une famille.",
+     "consequence": "Le divorce des beaux-parents est prononcé. C'est la faute de {A}."
+    },
+    {
+     "text": "Prétendre que {B} a créé le faux profil",
+     "risk": "La mère pourrait contacter {B}.",
+     "consequence": "{B} reçoit maintenant des messages de la mère chaque nuit."
+    },
+    {
+     "text": "Ne pas venir et changer de ville",
+     "risk": "Elle pourrait être tenace.",
+     "consequence": "La mère a retrouvé {A}. Elle avait activé la géolocalisation."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « L'appli de rencontre », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-cadeau-d-anniversaire",
+   "pack": "couple",
+   "title": "Le cadeau d'anniversaire",
+   "problem": "{A} a oublié les 5 ans de couple. La personne partenaire tend un énorme paquet.",
+   "twist": "Elle annonce : « À toi, maintenant ! »",
+   "solutions": [
+    {
+     "text": "Offrir discrètement le paquet de {B}",
+     "risk": "On ne sait pas ce qu'il y a dedans.",
+     "consequence": "C'était une bague. La personne partenaire a dit oui."
+    },
+    {
+     "text": "Offrir un « week-end surprise »",
+     "risk": "La date pourrait être exigée.",
+     "consequence": "Il faut maintenant le payer. {A} a vendu un rein symbolique sur internet."
+    },
+    {
+     "text": "Pleurer d'émotion pour gagner du temps",
+     "risk": "Il faudrait pleurer longtemps.",
+     "consequence": "{A} pleure encore. Un psy a été appelé."
+    },
+    {
+     "text": "Dire que le cadeau, c'est soi-même, avec un ruban",
+     "risk": "Quelqu'un pourrait sonner.",
+     "consequence": "La famille est arrivée à ce moment précis avec le gâteau."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le cadeau d'anniversaire », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-proprietaire",
+   "pack": "coloc",
+   "title": "Le propriétaire",
+   "problem": "Après une soirée trop arrosée et une dispute pour la caution, le propriétaire gît dans la baignoire. Il ne bouge plus. {A} tient encore la poêle.",
+   "twist": "La femme du propriétaire sonne : « Il est chez vous ? »",
+   "solutions": [
+    {
+     "text": "Dire qu'il est parti avec une autre",
+     "risk": "Elle pourrait vouloir vérifier.",
+     "consequence": "La veuve est ravie et fête ça chez vous. Avec la salle de bain ouverte."
+    },
+    {
+     "text": "Cacher le propriétaire dans le lit de {B}",
+     "risk": "{B} pourrait avoir une drôle de nuit.",
+     "consequence": "Il s'est réveillé à côté de {B}, convaincu d'une nuit torride. Il ne veut plus partir."
+    },
+    {
+     "text": "Mettre un peignoir et imiter sa voix",
+     "risk": "L'imitation pourrait trop bien marcher.",
+     "consequence": "{A} est marié·e à la femme du propriétaire depuis une semaine. Elle n'a rien remarqué."
+    },
+    {
+     "text": "L'asseoir sur le canapé avec une bière",
+     "risk": "Elle pourrait attendre une réponse.",
+     "consequence": "La femme s'est disputée deux heures avec lui. Elle dit qu'il n'a jamais aussi bien écouté."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le propriétaire », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "les-bruits-d-a-cote",
+   "pack": "coloc",
+   "title": "Les bruits d'à côté",
+   "problem": "{A} tape au mur parce que {B} fait l'amour trop fort depuis 3 h. La voix qui répond : la mère de {A}.",
+   "twist": "La mère crie à travers le mur : « Tu as des préservatifs ? »",
+   "solutions": [
+    {
+     "text": "Faire semblant de dormir",
+     "risk": "Elle pourrait venir voir.",
+     "consequence": "La mère vient vérifier, enroulée dans le drap de {B}. Elle s'assoit sur le lit pour discuter."
+    },
+    {
+     "text": "Appeler son père",
+     "risk": "La famille pourrait vous surprendre.",
+     "consequence": "Le père arrive avec des fleurs : il voulait se joindre à la soirée."
+    },
+    {
+     "text": "Mettre {B} à la porte de la coloc",
+     "risk": "{B} pourrait ne pas partir seul·e.",
+     "consequence": "{B} s'installe chez la mère. {A} doit maintenant l'appeler « beau-papa » ou « belle-maman »."
+    },
+    {
+     "text": "Servir le petit-déjeuner avec un grand sourire",
+     "risk": "Elle pourrait prendre goût à l'accueil.",
+     "consequence": "La mère vient désormais chaque week-end. Elle a son peignoir brodé."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Les bruits d'à côté », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-mixeur",
+   "pack": "coloc",
+   "title": "Le mixeur",
+   "problem": "{A} a préparé la sauce du dîner avec le sextoy de {B}, pris pour un mixeur. Tout le monde s'est resservi.",
+   "twist": "{B} demande : « Qui a vu mon appareil ? Il était pas lavé. »",
+   "solutions": [
+    {
+     "text": "Ne rien dire et proposer le dessert",
+     "risk": "Quelqu'un pourrait redemander la recette.",
+     "consequence": "La recette a fuité. Un chef étoilé veut voir l'ustensile."
+    },
+    {
+     "text": "Remettre l'objet dans la table de nuit de {B}",
+     "risk": "Des indices pourraient rester.",
+     "consequence": "{B} a trouvé du basilic dessus. L'enquête ADN est ouverte."
+    },
+    {
+     "text": "Accuser l'invité le plus bourré",
+     "risk": "{B} pourrait y tenir énormément.",
+     "consequence": "L'invité assume et repart avec l'appareil. {B} porte plainte contre toute la coloc."
+    },
+    {
+     "text": "Avouer en plein repas",
+     "risk": "La table pourrait très mal réagir.",
+     "consequence": "Quatre personnes ont vomi, une a pris des notes, une est tombée amoureuse de la sauce."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le mixeur », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-gnole-maison",
+   "pack": "coloc",
+   "title": "La gnôle maison",
+   "problem": "{A} a distillé 40 litres d'alcool dans la baignoire. Trois invités ne sentent plus leurs jambes et parlent russe.",
+   "twist": "La police sonne : un voisin a vu un invité nu demander l'asile sur le balcon.",
+   "solutions": [
+    {
+     "text": "Faire boire les policiers",
+     "risk": "Les policiers pourraient avoir soif.",
+     "consequence": "La police s'est mariée avec la coloc. L'un d'eux dort dans la baignoire avec son arme en plastique."
+    },
+    {
+     "text": "Vider la baignoire dans les toilettes",
+     "risk": "Les tuyaux pourraient mener quelque part.",
+     "consequence": "L'immeuble entier est ivre par les canalisations. La concierge danse seins nus sur le toit."
+    },
+    {
+     "text": "Dire que c'est le bain de {B}",
+     "risk": "{B} pourrait devoir le prouver.",
+     "consequence": "{B} a dû y entrer devant la police. {B} brille encore dans le noir."
+    },
+    {
+     "text": "Vendre tout avant qu'ils montent",
+     "risk": "Les clients pourraient parler.",
+     "consequence": "La coloc est riche. Et recherchée dans trois pays."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La gnôle maison », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-mauvais-lit",
+   "pack": "coloc",
+   "title": "Le mauvais lit",
+   "problem": "{A} est nu·e dans le lit de {B}, avec l'ex de {B}. La clé tourne dans la serrure.",
+   "twist": "{B} entre en annonçant : « On s'est remis ensemble ce matin ! »",
+   "solutions": [
+    {
+     "text": "Se cacher sous le lit",
+     "risk": "Le lit pourrait beaucoup bouger.",
+     "consequence": "{A} y a passé la nuit des retrouvailles. Sept heures. Avec commentaires."
+    },
+    {
+     "text": "Dire que c'était une surprise pour {B}",
+     "risk": "{B} pourrait accepter le cadeau.",
+     "consequence": "{B} adore la surprise. Tout le monde attend que {A} reste."
+    },
+    {
+     "text": "Sauter par la fenêtre sans vêtements",
+     "risk": "On pourrait être plus haut que prévu.",
+     "consequence": "{A} a atterri sur la terrasse d'un baptême."
+    },
+    {
+     "text": "Accuser l'ex de s'être trompé de lit",
+     "risk": "L'ex pourrait avoir des preuves.",
+     "consequence": "L'ex a les messages de {A}. Il les lit avec les voix."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le mauvais lit », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-visio",
+   "pack": "boulot",
+   "title": "La visio",
+   "problem": "{A} et le ou la chef·fe se sont offert une pause coquine en salle de réunion. La caméra était allumée, avec le plus gros client.",
+   "twist": "Le client écrit : « On ne vous entend pas bien, plus fort ? »",
+   "solutions": [
+    {
+     "text": "Dire que c'était une formation premiers secours",
+     "risk": "Le client pourrait en redemander.",
+     "consequence": "Le client veut la formation pour ses 200 employés. {A} doit la donner samedi."
+    },
+    {
+     "text": "Arracher l'écran du mur",
+     "risk": "La salle pourrait ne pas survivre.",
+     "consequence": "L'écran est tombé sur le ou la chef·fe. La vidéo, elle, est enregistrée chez le client."
+    },
+    {
+     "text": "Accuser un montage fait par {B}",
+     "risk": "Un expert pourrait s'en mêler.",
+     "consequence": "{B} est au tribunal. L'expert repasse la vidéo au ralenti, huit fois."
+    },
+    {
+     "text": "Saluer la caméra et continuer la réunion",
+     "risk": "Le client pourrait aimer.",
+     "consequence": "Contrat signé. Le client exige la même ambiance chaque lundi."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La visio », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-photo",
+   "pack": "boulot",
+   "title": "La photo",
+   "problem": "La photo très nue que {A} destinait à son plan du soir vient de partir sur la boucle de toute l'entreprise.",
+   "twist": "Le PDG réagit avec un cœur, puis écrit : « Dans mon bureau. Seul·e. »",
+   "solutions": [
+    {
+     "text": "Envoyer « ceci est une simulation de piratage »",
+     "risk": "L'informatique pourrait enquêter.",
+     "consequence": "Tous les employés doivent signaler la photo une par une. Avec commentaire détaillé."
+    },
+    {
+     "text": "Couper le serveur à coups d'extincteur",
+     "risk": "La photo pourrait être déjà sauvegardée.",
+     "consequence": "La photo était déjà en fond d'écran à la compta."
+    },
+    {
+     "text": "Dire que c'est le corps de {B}",
+     "risk": "On pourrait demander une preuve.",
+     "consequence": "{B} a dû comparer devant les ressources humaines. {B} porte plainte et gagne votre salaire."
+    },
+    {
+     "text": "En faire la carte de vœux officielle",
+     "risk": "Le PDG pourrait valider.",
+     "consequence": "Adopté au vote. {A} est imprimé·e à 5 000 exemplaires."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La photo », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-reunion-privee",
+   "pack": "boulot",
+   "title": "La réunion privée",
+   "problem": "Le patron est mort d'une crise cardiaque en pleine partie de jambes en l'air avec {A}, dans son bureau. Il sourit encore.",
+   "twist": "Sa femme arrive avec un gâteau : c'est leur anniversaire de mariage.",
+   "solutions": [
+    {
+     "text": "L'asseoir au bureau avec des lunettes de soleil",
+     "risk": "Il faudrait tenir longtemps.",
+     "consequence": "Il a été élu patron de l'année. {A} doit bouger ses mains aux réunions depuis des mois."
+    },
+    {
+     "text": "Se cacher et laisser {B} le découvrir",
+     "risk": "{B} pourrait porter le chapeau.",
+     "consequence": "{B} a été retrouvé·e avec le patron et le gâteau. Le journal titre « Le mort et son amour »."
+    },
+    {
+     "text": "Tout avouer à la veuve",
+     "risk": "La veuve pourrait avoir des projets.",
+     "consequence": "La veuve reprend l'entreprise et exige « la même réunion » chaque jeudi."
+    },
+    {
+     "text": "Dire qu'il est mort en travaillant trop",
+     "risk": "Quelqu'un pourrait demander une autopsie.",
+     "consequence": "La prime de mort au travail est énorme. L'autopsie aussi."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La réunion privée », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-faux-mort",
+   "pack": "boulot",
+   "title": "Le faux mort",
+   "problem": "{A} a pris une semaine pour « l'enterrement de {B} » et l'a passée dans un club libertin. {B} vient d'arriver au bureau.",
+   "twist": "La direction entre avec la couronne et la cagnotte : 3 000 €.",
+   "solutions": [
+    {
+     "text": "Convaincre {B} de jouer le fantôme",
+     "risk": "Les collègues pourraient paniquer.",
+     "consequence": "Deux démissions, un exorciste, et {B} touche toujours son salaire de fantôme."
+    },
+    {
+     "text": "Présenter {B} comme son jumeau",
+     "risk": "Le jumeau pourrait plaire.",
+     "consequence": "Le jumeau a été embauché, mieux payé, au poste de {A}."
+    },
+    {
+     "text": "Assommer {B} avec la couronne",
+     "risk": "La violence pourrait aller loin.",
+     "consequence": "{B} est à l'hôpital. L'enterrement est finalement réservé, au cas où."
+    },
+    {
+     "text": "Partager la cagnotte avec {B} et fuir",
+     "risk": "La cagnotte pourrait fondre vite.",
+     "consequence": "On les a retrouvés au même club libertin. Avec la direction."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le faux mort », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-coffre",
+   "pack": "boulot",
+   "title": "Le coffre",
+   "problem": "Ivre au séminaire, {A} a enfermé le comptable dans le coffre de la voiture du patron. C'était vendredi. On est lundi.",
+   "twist": "Le patron dit : « Bizarre, ma voiture pue et elle chante. »",
+   "solutions": [
+    {
+     "text": "Monter le son de l'autoradio",
+     "risk": "Le patron pourrait partir en week-end.",
+     "consequence": "Le patron a roulé jusqu'en Italie. Le comptable envoie des cartes postales menaçantes."
+    },
+    {
+     "text": "Faire croire à un jeu de cohésion",
+     "risk": "Le comptable pourrait avoir sa version.",
+     "consequence": "Toute la direction fait la queue pour entrer dans le coffre."
+    },
+    {
+     "text": "Ouvrir et accuser {B}",
+     "risk": "Le comptable pourrait être très en colère.",
+     "consequence": "Le comptable a mordu {B}, puis contrôlé ses notes de frais sur dix ans."
+    },
+    {
+     "text": "Pousser la voiture dans le lac",
+     "risk": "Il pourrait y avoir des témoins.",
+     "consequence": "La voiture flottait. Le comptable a ramé jusqu'à la police avec la roue de secours."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le coffre », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-double-jeu",
+   "pack": "boulot",
+   "title": "Le double jeu",
+   "problem": "{A} couche avec le patron et avec la DRH, qui sont mariés ensemble. Les deux ont réservé la même chambre ce soir.",
+   "twist": "Ils arrivent en même temps, avec du champagne et des menottes.",
+   "solutions": [
+    {
+     "text": "Proposer une soirée à trois, très professionnelle",
+     "risk": "Ils pourraient dire oui.",
+     "consequence": "Ça a tellement plu qu'on a ajouté une ligne sur la fiche de poste de {A}."
+    },
+    {
+     "text": "S'attacher au radiateur et crier à l'agression",
+     "risk": "La mise en scène pourrait se retourner.",
+     "consequence": "La police est là. Les menottes ont les empreintes de {A}."
+    },
+    {
+     "text": "Envoyer {B} à sa place, lumière éteinte puis rallumée",
+     "risk": "{B} pourrait aimer le poste.",
+     "consequence": "{B} est promu·e deux fois. {A} fait ses photocopies."
+    },
+    {
+     "text": "S'enfuir avec le champagne",
+     "risk": "Ils pourraient se venger ensemble.",
+     "consequence": "{A} est licencié·e par les deux, par deux lettres très détaillées, affichées à la cantine."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le double jeu », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "l-urne",
+   "pack": "trash",
+   "title": "L'urne",
+   "problem": "{A} a renversé les cendres de tonton sur le tapis. La famille arrive pour la dispersion.",
+   "twist": "La tante passe l'aspirateur pour faire propre.",
+   "solutions": [
+    {
+     "text": "Remplir l'urne avec de la litière",
+     "risk": "La texture pourrait trahir.",
+     "consequence": "À la dispersion, tonton a fait des grumeaux. La tante a porté plainte."
+    },
+    {
+     "text": "Disperser le sac de l'aspirateur, solennellement",
+     "risk": "Il pourrait y avoir autre chose dans le sac.",
+     "consequence": "Une chaussette est apparue pendant le discours."
+    },
+    {
+     "text": "Dire que tonton voulait rester sur le tapis",
+     "risk": "La famille pourrait être très attachée.",
+     "consequence": "Le tapis trône au salon. On lui parle tous les dimanches."
+    },
+    {
+     "text": "Accuser {B} d'avoir sniffé tonton",
+     "risk": "L'accusation pourrait être prise au sérieux.",
+     "consequence": "La famille regarde {B} en silence depuis une semaine."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « L'urne », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-stripteaseur",
+   "pack": "trash",
+   "title": "Le stripteaseur",
+   "problem": "{A} a commandé un stripteaseur pour l'enterrement de vie de célibataire. Il s'est trompé d'adresse : un enterrement tout court.",
+   "twist": "Il a déjà lancé la musique et arraché son pantalon.",
+   "solutions": [
+    {
+     "text": "Faire croire que c'était la volonté du défunt",
+     "risk": "La famille pourrait y croire.",
+     "consequence": "La veuve est ravie. Elle le réserve pour chaque anniversaire de la mort."
+    },
+    {
+     "text": "Le pousser dans le caveau",
+     "risk": "Le caveau pourrait être ouvert.",
+     "consequence": "Il y est toujours. Il fait payer les visites."
+    },
+    {
+     "text": "Se mettre à danser avec lui pour que ça fasse prévu",
+     "risk": "Quelqu'un pourrait filmer.",
+     "consequence": "{A} est le clou de la vidéo que la famille envoie à la justice."
+    },
+    {
+     "text": "Dire que c'est {B} qui l'a payé",
+     "risk": "{B} pourrait prendre une gifle.",
+     "consequence": "La veuve gifle {B}, puis lui demande le numéro."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le stripteaseur », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-pelle",
+   "pack": "trash",
+   "title": "La pelle",
+   "problem": "{A} dit avoir « juste assommé » le livreur avec une pelle. Il ne bouge plus. La pizza est intacte.",
+   "twist": "La police sonne pour une plainte pour tapage.",
+   "solutions": [
+    {
+     "text": "Asseoir le livreur à table avec une part",
+     "risk": "Ils pourraient engager la conversation.",
+     "consequence": "Les policiers sont restés dîner. L'un d'eux parle au livreur depuis une heure."
+    },
+    {
+     "text": "Dire que c'est une répétition de théâtre",
+     "risk": "Il faudrait un texte.",
+     "consequence": "La police veut voir la pièce. La première est samedi."
+    },
+    {
+     "text": "L'enrouler dans le tapis",
+     "risk": "Le tapis pourrait bouger.",
+     "consequence": "Le tapis a éternué. Puis il a demandé un avocat et un pourboire."
+    },
+    {
+     "text": "Laisser {B} ouvrir la porte et disparaître",
+     "risk": "{B} pourrait parler.",
+     "consequence": "{B} est en garde à vue avec la pelle à la main."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La pelle », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "la-video",
+   "pack": "trash",
+   "title": "La vidéo",
+   "problem": "La caméra oubliée dans le salon a diffusé en direct la soirée très privée de {A} : 12 000 spectateurs.",
+   "twist": "La grand-mère laisse un commentaire.",
+   "solutions": [
+    {
+     "text": "Dire que c'est une œuvre artistique",
+     "risk": "L'art pourrait avoir du succès.",
+     "consequence": "Un musée a acheté la vidéo. Elle passe en boucle, avec audioguide."
+    },
+    {
+     "text": "Couper le courant de tout le quartier",
+     "risk": "Elle est peut-être déjà sauvegardée.",
+     "consequence": "La vidéo avait été enregistrée. Le quartier cherche le coupable à la bougie."
+    },
+    {
+     "text": "Ouvrir un abonnement payant",
+     "risk": "La famille pourrait s'abonner.",
+     "consequence": "{A} gagne une fortune. La grand-mère est la meilleure abonnée."
+    },
+    {
+     "text": "Dire que c'est {B} avec un masque",
+     "risk": "{B} pourrait porter plainte.",
+     "consequence": "{B} signe des autographes à la boulangerie."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « La vidéo », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  },
+  {
+   "id": "le-testament",
+   "pack": "trash",
+   "title": "Le testament",
+   "problem": "Mamie annonce qu'elle lègue tout à celui ou celle qui lui trouve un amant avant minuit.",
+   "twist": "Mamie regarde {B} et se mord la lèvre.",
+   "solutions": [
+    {
+     "text": "Pousser {B} dans ses bras",
+     "risk": "{B} pourrait tout rafler.",
+     "consequence": "{B} hérite de tout. {B} est maintenant le grand-père de {A}."
+    },
+    {
+     "text": "Engager un acteur",
+     "risk": "L'acteur pourrait être ambitieux.",
+     "consequence": "L'acteur est tombé amoureux. Il a vidé le compte et gardé mamie."
+    },
+    {
+     "text": "Inscrire mamie sur une appli",
+     "risk": "L'héritage pourrait fondre.",
+     "consequence": "Elle a 400 rendez-vous. Elle a vendu la maison pour voyager."
+    },
+    {
+     "text": "Lui servir 14 shots et dire que c'est fait",
+     "risk": "Mamie pourrait tenir l'alcool.",
+     "consequence": "Mamie a tout oublié, sauf le testament : elle lègue tout au chat."
+    },
+    {
+     "text": "Désaccord, hésitation ou égalité : on ne tranche pas",
+     "risk": "Sans décision, tout pourrait empirer.",
+     "consequence": "Faute d'accord sur « Le testament », tout a empiré. {A} refuse d'en parler."
+    }
+   ]
+  }
+ ],
+ "dares": [
+  "Finis chacune de tes phrases par « bite » pendant toute la prochaine manche.",
+  "Commence chaque phrase par « En tant que gros saboteur… » jusqu'au prochain vote.",
+  "Au prochain débat, défends ta solution avec des gémissements entre chaque phrase.",
+  "Au prochain tour de parole, parle comme si tu étais bourré·e, même à jeun.",
+  "Appelle chaque joueur « mon petit cochon » ou « ma petite cochonne » pendant la prochaine manche.",
+  "Au prochain débat, tu n'as le droit de parler qu'en chuchotant d'une voix coquine.",
+  "Avant de donner ton avis, jure « sur mes fesses » à chaque fois, jusqu'à la fin de la prochaine manche.",
+  "Au prochain vote, explique ton choix comme un film pour adultes : titre et bande-annonce.",
+  "Remplace le mot « solution » par « position » pendant toute la prochaine manche.",
+  "Au prochain débat, accuse au moins trois fois quelqu'un d'être « un gros cochon de saboteur ».",
+  "Fais ton prochain tour de parole comme un tueur à gages qui avoue son crime.",
+  "Chaque fois que quelqu'un dit « saboteur », crie « c'est pas moi, j'étais aux toilettes ! » pendant la prochaine manche.",
+  "Défends le joueur à ta droite comme si c'était l'amour de ta vie, pendant tout le prochain débat.",
+  "Avoue un faux crime très détaillé au groupe avant la prochaine manche.",
+  "Au prochain tour de parole, plaide ta cause debout, comme devant un tribunal, un verre à la main.",
+  "Jusqu'au prochain vote, ris comme un méchant de film après chacune de tes phrases.",
+  "Au prochain débat, glisse le mot « capote » dans chaque argument.",
+  "Bois une gorgée de ce que tu veux, même de l'eau, à chaque fois qu'on t'accuse pendant la prochaine manche."
+ ]
+}
