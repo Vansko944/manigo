@@ -26,7 +26,7 @@ final class RulesTests: XCTestCase {
 
     func testFullLocalGame() throws {
         let catalog = Catalog.bundled
-        XCTAssertEqual(catalog.scenarios.count, 80)
+        XCTAssertEqual(catalog.scenarios.count, 90)
         var settings = GameSettings(); settings.rounds = 3; settings.dares = true; settings.saboteurs = 3
         var game = LocalGame(names: ["Léa", "Tom", "Inès"], settings: settings, catalog: catalog, played: [])
         XCTAssertEqual(game.deal.saboteurs.count, 1, "réduit à trois joueurs")
